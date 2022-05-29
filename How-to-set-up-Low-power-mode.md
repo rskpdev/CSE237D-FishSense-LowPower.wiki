@@ -32,3 +32,5 @@ c. Create a low power RTC timer using the HAL library in an .ioc file.
 i. Set the LSE oscllator on the STM
 ii. Set the time correctly
 iii. configure GPIO to supply power to carrier board on PD9. 
+
+In order to begin the function, a blue button needs to be pressed and the code will execute and interface with the Nvidia Jetson to establish a calculated clock time. The Nvidia will be benchmarked for its power draw while in the FishSense. This process will use the Technotronix oscilloscope to capture the current between 10mA/sec and 1mA/sec power draw while the Nvidia is placed inside the module and the system is drawing on the main power supply, the four batteries.
