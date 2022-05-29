@@ -1,12 +1,20 @@
-We first began with the idea of changing the RealSense firmwar to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM board.
+We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM board.
+
+The Tx2 firmware is rewritten to communicate with the STM using a gpio program. Ctime is used to time how long recording should be on, then the gpio is sent out to the stm. The STM recieves the gpio from the tx2 then sends the gpio out to the carrier, which is a power IO board provided by the staff. The power IO board is then turned off by the Tx2. 
 
 It was sometimes hard to hear you. Lots of good visuals in your presentation helped us understand how the RealSense "sees" the world.
 
-main.c includes user-defined functions written from the commands included in Hal. Line 144 includes command RCC_OscInitStruct.PLL.PLLN = 70 which includes pin #70 to initialize the timer throught ehSTM. 
+main.c includes user-defined functions written from the commands included in Hal. Line 144 includes command RCC_OscInitStruct.PLL.PLLN = 70 which includes pin #70 to initialize the timer through the STM. 
 
-For tx2 firmware
-- use ctime to time how long recording should be on
-- then send gpio out to stm
-- stm receives command from tx2
-- stm sends gpio out to carrier -> power io board
-- power io board turns off the tx2
+The pins that were modified include those labelled under ASG003 and part name Orbitty, under files gpio_pq4_pi4, can_gpio2_paa2, gpio_mdm7_py6, and gpio_mdm1_py0 with are connected with pins H13, G14, A22, and A23, respectively. The voltage level is 3.3 with each pin, respectively, and the header-pin number is P4-7, P4-8, P4-9, and P4-10 for each pin, respectively. The identical voltage amount inidicate the pins are used for similar functions, and all interrelate in the timer implementation. 
+
+The pins re all used as general purpose inputs/outputs to connect the STM with the Tx2 in order to iplement timers that would control the recording of the RealSense. Once the user embeds functions into the STM IDE, the board communicated with the function so as to time the RealSense via the programs for the RealSense. The cube ide is used to change the recording duration of the real sense. 
+Be sure to read the diagram of the STM32 board to initialize on the proper pins. 
+The board is added to the PD9 pin as a proper GPIO to initialize the firmware to start the timers of the STM. 
+
+Be sure to look at the wiring stm manual!
+![breadboard](https://user-images.githubusercontent.com/89044922/170846761-4a800899-c6d7-4e4d-806d-bc0cab6473c4.jpg)
+![manual](https://user-images.githubusercontent.com/89044922/170846764-7ff9e3d7-83d1-407a-9228-9710a1f8b96b.jpg)
+
+
+Initially, the pin was connected to another GPIO which did not permit the program to run its timer functions. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected. The functions were able to be properly initialized and the timers are expected to be tested.
