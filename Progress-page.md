@@ -16,5 +16,8 @@ Be sure to look at the wiring stm manual!
 ![breadboard](https://user-images.githubusercontent.com/89044922/170846761-4a800899-c6d7-4e4d-806d-bc0cab6473c4.jpg)
 ![manual](https://user-images.githubusercontent.com/89044922/170846764-7ff9e3d7-83d1-407a-9228-9710a1f8b96b.jpg)
 
+Initially, the wrong pin was used to define the function of the STM and the functions of the code were not able to be tested. The program was only observable after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard.
 
-Initially, the pin was connected to another GPIO which did not permit the program to run its timer functions. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected. The functions were able to be properly initialized and the timers are expected to be tested.
+The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is all that is left. Finding an orbitty is currently underway. 
+
+Initially, the pin was connected to another GPIO which did not permit the program to run its timer functions. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected. The functions were able to be properly initialized and the timers will be tested soon.
