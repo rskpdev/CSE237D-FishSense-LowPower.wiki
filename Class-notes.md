@@ -22,3 +22,13 @@ Professor Comments:
 - Showing the inputs of the camera underwater is a really nice way of showing how fishsense camera works.
 What is the relative power consumption of the different componnents (camera vs. pgu vs ...)? Different sleep states of the hardware?
 
+Updated goal: (milestone)
+1. Use a STM32 MCU as an external clock to turn on and off power ot the main system (TX2)
+a. Read documentation on how to create an RTC time on the STM32 (IN PROGRESS)
+i. link the 2 docs nathan talked about here
+b. Create a basic RTC timer using the STMCube IDE and flash to the STM32 to test that it works (DONE)
+i. 
+c. Create a low power RTC timer using the HAL library in an .ioc file. 
+i. Set the LSE oscllator on the STM
+ii. Set the time correctly
+iii. configure GPIO to supply power to carrier board on PD9. 
