@@ -4,7 +4,7 @@ Nathan notes 5/16
 - already set the board
 - new carrier board for G0 for new project
  - middle man to the power IO
-- alredy designed for PD9
+- already designed for PD9
 - 4-5 business days
 - bypass power
 - keep on usb power
