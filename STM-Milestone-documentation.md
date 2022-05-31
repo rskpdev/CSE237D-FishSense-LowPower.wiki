@@ -1,4 +1,4 @@
-In total, there were three proposed low-power methods to implement in the low-power system. We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM board.
+In total, there were three proposed low-power methods to implement. We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM board.
 
 The Tx2 firmware is rewritten to communicate with the STM using a gpio program. Ctime is used to time how long recording should be on, then the gpio is sent out to the stm. The STM recieves the gpio from the tx2 then sends the gpio out to the carrier, which is a power IO board provided by the staff. The power IO board is then turned off by the Tx2.
 
@@ -26,7 +26,7 @@ Initially, the wrong pin was used to define the function of the STM and the func
 ![breadboard](https://user-images.githubusercontent.com/89044922/171067035-b4ebaa2e-16c0-4619-a38a-21994ca0f0b3.jpg)
 
  program was able to run The program was only observable after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard.
-
+A new external wire was soldered onto the input pin of the power I/O board and will be used as the new power supply for the carrier board. 
 The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. Finding an orbitty is currently underway. 
 
 Initially, the pin was connected to another GPIO which did not permit the program to run its timer functions. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected. The functions were able to be properly initialized and the timers will be tested soon.
