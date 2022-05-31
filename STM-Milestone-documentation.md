@@ -26,7 +26,6 @@ Initially, the wrong pin was used to define the function of the STM and the func
 ![breadboard](https://user-images.githubusercontent.com/89044922/171067035-b4ebaa2e-16c0-4619-a38a-21994ca0f0b3.jpg)
 
  program was able to run The program was only observable after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard.
-A new external wire was soldered onto the input pin of the power I/O board and will be used as the new power supply for the carrier board. 
-The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. Finding an orbitty is currently underway. 
+A new external wire was soldered onto the input pin of the power I/O board and will be used as the new power supply for the carrier board. The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. The process of finding an orbitty is currently underway. A new capacitor was soldered onto the old power I/o board because an older one was removed. 
 
 Initially, the pin was connected to another GPIO which did not permit the program to run its timer functions. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected. The functions were able to be properly initialized and the timers will be tested soon.
