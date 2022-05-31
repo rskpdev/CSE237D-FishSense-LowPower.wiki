@@ -10,6 +10,8 @@ The pins that were modified include those labelled under ASG003 and part name Or
 
 The pins are all used as general purpose inputs/outputs to connect the STM with the Tx2 in order to implement timers that would control the recording of the RealSense. Once the user embeds functions into the STM IDE, the functions will be able to be implemented through the control functions of the orbitty. 
 
+
+
 Once the user embeds functions into the STM IDE, the ide can communicate with the Nvidia Jetson via a power I/O board used as an orbitty for the STM32. The only pin on the STM required for the low-power mode is the PD9 pin located on the bottom right hand side of the STM, as shown by the arrow drawn on the picture below:
 ![PD9](https://user-images.githubusercontent.com/89044922/171066872-c7e7ef01-e223-4038-a7ca-2573c575c98f.jpg)
 
