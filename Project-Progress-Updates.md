@@ -2,41 +2,18 @@
 
 In total, there were three proposed low-power methods to implement. We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, however we observed a timer function written into the Nvidia would require more power than allotted per hour during the two-week time window, approximately 30.95 mA. An STM board, with a power draw of 30 mA, was introduced as implemented as a final external timer function to the RealSense.
 
-## Steps: TX2 Firmware, STM Firmware, Interfacing
-
-### TX2 Firmware
-
-The Tx2 firmware is rewritten in the Nvidia Jetson program using an Ubuntu operating system, and is physically attached to an Orbitty carrier board. This configuration is used inside the module to establish the sleep timer function. 
-
-The modified firmware communicates with the STM board via a GPIO program. The functions are primarily taken from the HAL and low-lever drivers users Manual, cited in the references. Ctime is used to time how long recording should be on, then the GPIO is sent out to the STM. The STM receives the GPIO signal from the TX2, then sends the signal out to the carrier, which is a power IO board provided by the staff. The power IO board is then turned off by the TX2.
-
-### STM32 Board
-The STM is a 30mA powered board with a power-draw capacity sufficiently low enough to last for a two week duration in the FishSense. The board uses pin PD9 to connect with an external power-source and connects with an engineered carrier board, shown by this image:
-
-main.c includes user-defined functions written from the commands included in Hal. Line 144 includes command RCC_OscInitStruct.PLL.PLLN = 70 which includes pin #70 to initialize the timer through the STM. 
-
-The pins that were modified include those labelled under ASG003 and part name Orbitty, under files gpio_pq4_pi4, can_gpio2_paa2, gpio_mdm7_py6, and gpio_mdm1_py0 with are connected with pins H13, G14, A22, and A23, respectively. The voltage level is 3.3 with each pin and the header-pin number is P4-7, P4-8, P4-9, and P4-10 for each pin. The identical voltage amount indicate the pins are used for similar functions, and all interrelate in the timer implementation. 
-
-The pins are all used as general purpose inputs/outputs to connect the STM with the Tx2 in order to implement timers that would control the recording of the RealSense. Once the user embeds functions into the STM IDE, the functions will be able to be implemented through the control functions of the orbitty. THE STM32CubeIDE is the interface which programs the board, appearing as such:
-<img width="941" alt="ui" src="https://user-images.githubusercontent.com/89044922/172065193-1b86f4bb-f8b0-434a-b26e-b4110fa0a410.png">
-
-
-Once the user embeds functions into the STM IDE, the ide can communicate with the Nvidia Jetson via a power I/O board used as carrier for the STM32. The only pin on the STM required for the low-power mode is the PD9 pin located on the bottom right hand side of the STM. The carrier board is engineered apart from the embedded systems to use as an external triggering mechanism, appearing as such:
-
-![carrier board](https://user-images.githubusercontent.com/89044922/172065489-e6f3a171-dc7d-4608-b327-f5b894a4790f.png)
+THe final step in our implementation involves taking apart the module and connecting the Nvidia Jetson with the STM to run the edited firmware of the Nvidia, implemented through the Ubuntu software interface included in the board. The firmware from our repo is used. New Nvidia Jetson code was written to sync the recording LED with the recording interval. 
 
 ## Malfunctions
-
  
-The program was able to run only after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard. THe program was observable after this step.
-A new external wire was soldered onto the input pin of the power I/O board and was used as a new power supply for the carrier board. The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. The process of finding an orbitty is currently underway. A new capacitor was soldered onto the old power I/o board because an older one was removed. 
+The program was able to run only after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard. The program was observable after this step.
+A new external wire was soldered onto the input pin of the power I/O board and was used as a new power supply for the carrier board. The input and output to the GPIOs is currently working, and so far connecting the Power IO board and connecting the Tx2 via new gpio code is what is left. The process of finding an Orbitty is currently underway. A new capacitor was soldered onto the old power I/o board because an older one was removed. 
 
 Initially, the wrong pin was used to define the function of the STM and the functions of the code were not able to be tested. In particular, a MOSFET was set to an incompatible mode which would not connect pins TP12 and TP3. However, the function calls were able to be observed only after testing it via a breadboard and LED. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected:
 
 ![breadboard](https://user-images.githubusercontent.com/89044922/171067035-b4ebaa2e-16c0-4619-a38a-21994ca0f0b3.jpg)
 
 Initially, the pin was connected to another GPIO which did not permit the program to run its timer functions. The functions were able to be properly initialized and the timers will be tested soon.
-
 
 Additionally, the carrier board designed for the STM had a malfunctioning MOSFET which was set to the wrong mode and would not connect the TP12 and TP3 pins. These pins were important in powering the board. The connections of the carrier are highlighted in red:
 
