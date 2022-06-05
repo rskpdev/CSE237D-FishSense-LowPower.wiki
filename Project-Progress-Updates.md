@@ -25,7 +25,7 @@ Once the user embeds functions into the STM IDE, the ide can communicate with th
 
 ![carrier board](https://user-images.githubusercontent.com/89044922/172065489-e6f3a171-dc7d-4608-b327-f5b894a4790f.png)
 
-### Malfunctions
+## Malfunctions
 
  
 The program was able to run only after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard. THe program was observable after this step.
