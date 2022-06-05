@@ -13,8 +13,7 @@ The modified firmware communicates with the STM board via a gpio program. The fu
 It was sometimes hard to hear you. Lots of good visuals in your presentation helped us understand how the RealSense "sees" the world.
 
 ## STM32 Board
-The STM is a 30mA power draw board with a capcity sufficiently low to last a duration. The board uses pin PD9 to connect with an external power-source and connects with an engineered carrier board, shown by this image:
-
+The STM is a 30mA power draw board with a capacity sufficiently low to last a duration. The board uses pin PD9 to connect with an external power-source and connects with an engineered carrier board, shown by this image:
 
 main.c includes user-defined functions written from the commands included in Hal. Line 144 includes command RCC_OscInitStruct.PLL.PLLN = 70 which includes pin #70 to initialize the timer through the STM. 
 
@@ -24,8 +23,7 @@ The pins are all used as general purpose inputs/outputs to connect the STM with 
 
 
 
-Once the user embeds functions into the STM IDE, the ide can communicate with the Nvidia Jetson via a power I/O board used as an orbitty for the STM32. The only pin on the STM required for the low-power mode is the PD9 pin located on the bottom right hand side of the STM, as shown by the arrow drawn on the picture below:
-![PD9](https://user-images.githubusercontent.com/89044922/171066872-c7e7ef01-e223-4038-a7ca-2573c575c98f.jpg)
+Once the user embeds functions into the STM IDE, the ide can communicate with the Nvidia Jetson via a power I/O board used as an orbitty for the STM32. The only pin on the STM required for the low-power mode is the PD9 pin located on the bottom right hand side of the STM.
 
 
 
