@@ -64,4 +64,5 @@ Initially, the pin was connected to another GPIO which did not permit the progra
 
 # References
 [STM32G0 HAL Layer documentation](https://drive.google.com/file/d/1hcKkOyquUUFsUSfPGr3paL8llkbvs7I4/view?usp=sharing)
+
 [STM32G0 MCU Reference Manual](https://drive.google.com/file/d/1D-xi0UJZoFb36BAIgmKhAljadXhTq_ri/view?usp=sharing)
