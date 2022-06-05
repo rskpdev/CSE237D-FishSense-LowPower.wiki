@@ -1,8 +1,14 @@
+# Project Progress
+
 In total, there were three proposed low-power methods to implement. We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM board.
+
+## TX2 Firmware
 
 The Tx2 firmware is rewritten to communicate with the STM using a gpio program. Ctime is used to time how long recording should be on, then the gpio is sent out to the stm. The STM recieves the gpio from the tx2 then sends the gpio out to the carrier, which is a power IO board provided by the staff. The power IO board is then turned off by the Tx2.
 
 It was sometimes hard to hear you. Lots of good visuals in your presentation helped us understand how the RealSense "sees" the world.
+
+## STM32
 
 main.c includes user-defined functions written from the commands included in Hal. Line 144 includes command RCC_OscInitStruct.PLL.PLLN = 70 which includes pin #70 to initialize the timer through the STM. 
 
