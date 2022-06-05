@@ -4,7 +4,7 @@ In order to begin the function, a blue button needs to be pressed and the code w
 
 The carrier board has two connecting pins that are used to connect to the STM and will be used to power the carrier board. An extra component will be added onto the carrier board to connect with an old power I/O board used in the previous FishSense design. The original design of the carrier board was scrapped and slightly modified, before requiring an input of 5 V power to the power I/O board and a 5 V power to the STM. However, due to an excessive power consumption, a change in design will yield an approximately 12 volts to power both boards. It will be powered by an external power source connected by a usb and directly connecting to the STM. The carrier board will provide a power switch to the STM.  
 
-## Power-draw
+## Benchmarking
 The target average ampere draw from the Nvidia for a 2 week period was estimated over 336 hours, approximately 30.95 mA. The amperage was recorded during states off, boot-up, on w/ RealSense OFF, on w/ RealSense, RGB Off and Stereo Off, on w/ RGB ON, Stereo OFF, on w/ RGB ON, Stereo ON. The benchmarking was done using a Technotronix DC Power supply. 
 
 
