@@ -41,7 +41,6 @@ Additionally, the carrier baord esigned for the STM had a malfunctioning MOSFET 
 <img width="517" alt="orbitty errors" src="https://user-images.githubusercontent.com/89044922/172036362-dd226a57-2c5f-4757-ac3a-a5e0128f6bb7.png">
 
 Be sure to look at the wiring stm manual!
-![breadboard](https://user-images.githubusercontent.com/89044922/170846761-4a800899-c6d7-4e4d-806d-bc0cab6473c4.jpg)
 ![manual](https://user-images.githubusercontent.com/89044922/170846764-7ff9e3d7-83d1-407a-9228-9710a1f8b96b.jpg)
 
 
