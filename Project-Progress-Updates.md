@@ -6,13 +6,11 @@ In total, there were three proposed low-power methods to implement. We first beg
 
 ### TX2 Firmware
 
-The Tx2 firmware is rewritten in the Nvidia Jetsosn program using an Ubuntu UI, and is physically attached to an orbitty carrier board. This configuration is used inside the module. 
+The Tx2 firmware is rewritten in the Nvidia Jetson program using an Ubuntu operating system, and is physically attached to an Orbitty carrier board. This configuration is used inside the module to establish the sleep timer function. 
 
-The modified firmware communicates with the STM board via a gpio program. The functions are primarily from the HAL Manual, cited in the references. Ctime is used to time how long recording should be on, then the gpio is sent out to the stm. The STM recieves the gpio from the tx2 then sends the gpio out to the carrier, which is a power IO board provided by the staff. The power IO board is then turned off by the Tx2.
+The modified firmware communicates with the STM board via a GPIO program. The functions are primarily taken from the HAL and low-lever drivers users Manual, cited in the references. Ctime is used to time how long recording should be on, then the GPIO is sent out to the STM. The STM receives the GPIO signal from the TX2, then sends the signal out to the carrier, which is a power IO board provided by the staff. The power IO board is then turned off by the TX2.
 
-It was sometimes hard to hear you. Lots of good visuals in your presentation helped us understand how the RealSense "sees" the world.
-
-## STM32 Board
+### STM32 Board
 The STM is a 30mA power draw board with a capacity sufficiently low to last a duration. The board uses pin PD9 to connect with an external power-source and connects with an engineered carrier board, shown by this image:
 
 main.c includes user-defined functions written from the commands included in Hal. Line 144 includes command RCC_OscInitStruct.PLL.PLLN = 70 which includes pin #70 to initialize the timer through the STM. 
@@ -27,7 +25,12 @@ Once the user embeds functions into the STM IDE, the ide can communicate with th
 
 ![carrier board](https://user-images.githubusercontent.com/89044922/172065489-e6f3a171-dc7d-4608-b327-f5b894a4790f.png)
 
-# Malfunctions
+### Malfunctions
+
+ 
+The program was able to run only after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard. THe program was observable after this step.
+A new external wire was soldered onto the input pin of the power I/O board and was used as a new power supply for the carrier board. The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. The process of finding an orbitty is currently underway. A new capacitor was soldered onto the old power I/o board because an older one was removed. 
+
 Initially, the wrong pin was used to define the function of the STM and the functions of the code were not able to be tested. In particular, a MOSFET was set to an incompatible mode which would not connect pins TP12 and TP3. However, the function calls were able to be observed only after testing it via a breadboard and LED. Once the program GPIO was tested with a breadboard, an led, and a resistor, the proper GPIO was able to be properly identified and the program ran as expected:
 
 ![breadboard](https://user-images.githubusercontent.com/89044922/171067035-b4ebaa2e-16c0-4619-a38a-21994ca0f0b3.jpg)
@@ -43,7 +46,7 @@ Be sure to look at the wiring stm manual!
 
 ![manual](https://user-images.githubusercontent.com/89044922/170846764-7ff9e3d7-83d1-407a-9228-9710a1f8b96b.jpg)
 
-## Project Directions
+### Project Directions
 
 Current project direction:
 
@@ -52,12 +55,7 @@ Current project direction:
 3. STM32 wakes up entire system after set amount of time
 4. Tx2 records for certain time and sends sleep signal to STM32 again
 
-internal and external information
-
- program was able to run The program was only observable after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard.
-A new external wire was soldered onto the input pin of the power I/O board and will be used as the new power supply for the carrier board. The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. The process of finding an orbitty is currently underway. A new capacitor was soldered onto the old power I/o board because an older one was removed. 
-
-# References
+### References
 [STM32G0 HAL Layer documentation](https://drive.google.com/file/d/1hcKkOyquUUFsUSfPGr3paL8llkbvs7I4/view?usp=sharing)
 
 [STM32G0 MCU Reference Manual](https://drive.google.com/file/d/1D-xi0UJZoFb36BAIgmKhAljadXhTq_ri/view?usp=sharing)
