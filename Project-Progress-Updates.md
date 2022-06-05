@@ -1,6 +1,6 @@
 # Project Progress
 
-In total, there were three proposed low-power methods to implement. We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM board.
+In total, there were three proposed low-power methods to implement. We first began with the idea of changing the RealSense firmware to control recording times and implement an on/off function to preserve power. The second idea was to write a timer on the Jetson board itself, while the third idea was to use an STM32 board.
 
 ## TX2 Firmware
 
@@ -22,16 +22,31 @@ Once the user embeds functions into the STM IDE, the ide can communicate with th
 ![PD9](https://user-images.githubusercontent.com/89044922/171066872-c7e7ef01-e223-4038-a7ca-2573c575c98f.jpg)
 
 
+
 the board communicates with the function to time the RealSense via the programs for the RealSense. The cube ide is used to change the recording duration of the real sense. 
 Be sure to read the diagram of the STM32 board to initialize on the proper pins. 
 The board is added to the PD9 pin as a proper GPIO to initialize the firmware to start the timers of the STM. 
+
+# Malfunctions
+Initially, the wrong pin was used to define the function of the STM and the functions of the code were not able to be tested. However, the function calls were able to be observed only after testing it via a breadboard and LED:
+![breadboard](https://user-images.githubusercontent.com/89044922/171067035-b4ebaa2e-16c0-4619-a38a-21994ca0f0b3.jpg)
 
 Be sure to look at the wiring stm manual!
 ![breadboard](https://user-images.githubusercontent.com/89044922/170846761-4a800899-c6d7-4e4d-806d-bc0cab6473c4.jpg)
 ![manual](https://user-images.githubusercontent.com/89044922/170846764-7ff9e3d7-83d1-407a-9228-9710a1f8b96b.jpg)
 
-Initially, the wrong pin was used to define the function of the STM and the functions of the code were not able to be tested. However, the function calls were able to be observed only after testing it via a breadboard and LED:
-![breadboard](https://user-images.githubusercontent.com/89044922/171067035-b4ebaa2e-16c0-4619-a38a-21994ca0f0b3.jpg)
+
+
+## Project Directions
+
+Current project direction:
+
+1. Tx2 sends sleep signal to STM32
+2. STM32 turns of entire system
+3. STM32 wakes up entire system after set amount of time
+4. Tx2 records for certain time and sends sleep signal to STM32 again
+
+internal and external information
 
  program was able to run The program was only observable after the pin PD9 was properly initialized along with the wiring connecting the STM board with the breadboard.
 A new external wire was soldered onto the input pin of the power I/O board and will be used as the new power supply for the carrier board. The input and output to the GPIOs is currently working, and so far connecting the PowerIO board and connecting the Tx2 via new gpio code is what is left. The process of finding an orbitty is currently underway. A new capacitor was soldered onto the old power I/o board because an older one was removed. 
